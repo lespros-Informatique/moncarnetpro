@@ -1,0 +1,156 @@
+# 📚 Mon Carnet de Suivi
+
+Un carnet de suivi moderne et complet pour gérer vos tâches, projets, objectifs et notes avec un éditeur de texte riche.
+
+## ✨ Fonctionnalités
+
+### 📋 Gestion des Tâches
+- Création, modification et suppression de tâches
+- Système de priorités (Faible, Moyenne, Haute)
+- Statuts (En cours, Terminée)
+- Dates d'échéance
+- Organisation par catégories
+- Filtrage et recherche
+
+### 🚀 Gestion des Projets
+- Création et suivi de projets
+- Barres de progression visuelles
+- Statuts (Actif, Terminé, Suspendu)
+- Organisation par catégories
+- Mise à jour facile des progressions
+
+### 🎯 Gestion des Objectifs
+- Définition d'objectifs personnels ou professionnels
+- Suivi de progression en pourcentage
+- Dates cibles
+- Statuts (En cours, Atteint, Suspendu)
+
+### 📝 Notes avec Éditeur Riche
+- **Éditeur de texte riche comme Word** avec :
+  - Mise en forme du texte (gras, italique, souligné)
+  - Titres de différents niveaux (H1, H2, H3, H4)
+  - Listes à puces et numérotées
+  - Alignement du texte (gauche, centre, droite)
+  - Effacement du format
+- Système de tags pour l'organisation
+- Recherche dans le contenu avec mise en forme conservée
+
+### 🔍 Recherche et Filtres
+- Recherche globale dans tous les éléments
+- Filtres par statut et catégorie
+- Résultats de recherche organisés par type
+
+### 📊 Tableau de Bord
+- Statistiques en temps réel
+- Activité récente
+- Vue d'ensemble de votre productivité
+
+### 🌙 Thèmes
+- Thème clair et sombre
+- Basculement facile via le bouton en haut à droite
+
+### 💾 Sauvegarde
+- Sauvegarde automatique locale (localStorage)
+- Données conservées entre les sessions
+- Aucune inscription requise
+
+## 🚀 Utilisation
+
+### Démarrage rapide
+1. Ouvrez `index.html` dans votre navigateur
+2. Commencez par créer votre première tâche, projet ou objectif
+3. Vos données sont automatiquement sauvegardées
+
+### Navigation
+- **Tableau de bord** : Vue d'ensemble et statistiques
+- **Tâches** : Gestion de vos tâches quotidiennes
+- **Projets** : Suivi de vos projets en cours
+- **Objectifs** : Définition et suivi de vos objectifs
+- **Notes** : Prise de notes avec mise en forme riche
+
+### Recherche
+- Utilisez la barre de recherche en haut pour chercher dans tous vos éléments
+- La recherche fonctionne sur les titres, descriptions, catégories et contenu des notes
+
+### Éditeur de texte riche (Notes)
+L'éditeur de notes offre toutes les fonctionnalités de mise en forme :
+
+- **Gras** (Ctrl+B) : Met le texte en gras
+- **Italique** (Ctrl+I) : Met le texte en italique
+- **Souligné** (Ctrl+U) : Souligne le texte
+- **Listes à puces** : Crée des listes à puces
+- **Listes numérotées** : Crée des listes numérotées
+- **Titres** : Styles de titres (H1, H2, H3, H4)
+- **Alignement** : Aligner le texte à gauche, au centre ou à droite
+- **Effacer le format** : Supprime toute la mise en forme
+
+### Personnalisation
+- Créez vos propres catégories pour organiser vos éléments
+- Utilisez les priorités et statuts pour un meilleur suivi
+- Activez le thème sombre pour un confort visuel optimal
+
+## 📁 Structure des fichiers
+
+```
+carnet_de_suivi/
+├── index.html          # Interface principale
+├── style.css           # Styles et thème
+├── storage.js          # Gestion des données
+├── app.js              # Logique applicative avec éditeur riche
+└── README.md           # Documentation
+```
+
+## 🔧 Fonctionnalités techniques
+
+- **Responsive Design** : Compatible mobile, tablette et desktop
+- **PWA Ready** : Peut être installé comme application
+- **Performance** : Chargement rapide et navigation fluide
+- **Accessibilité** : Interface accessible au clavier
+- **Compatibilité** : Fonctionne dans tous les navigateurs modernes
+- **Éditeur riche** : Implémentation native avec commandes document.execCommand
+
+## 💡 Conseils d'utilisation
+
+1. **Catégorisez vos éléments** pour une meilleure organisation
+2. **Utilisez les priorités** pour vous concentrer sur l'important
+3. **Sauvegardez régulièrement** en fermant proprement l'application
+4. **Exploitez la recherche** pour retrouver rapidement vos éléments
+5. **Suivez vos progressions** sur les projets et objectifs
+6. **Utilisez l'éditeur riche** pour créer des notes bien formatées et structurées
+7. **Utilisez les titres** dans les notes pour créer une hiérarchie claire
+
+## 🎨 Exemples d'utilisation de l'éditeur
+
+### Créer une note structurée
+1. Cliquez sur "Nouvelle note"
+2. Ajoutez un titre
+3. Dans l'éditeur :
+   - Sélectionnez "Titre 1" pour le titre principal
+   - Tapez votre texte
+   - Utilisez "Gras" pour les mots importants
+   - Créez des listes pour les points à记住
+   - Alignez le texte selon vos préférences
+
+### Organiser ses notes
+- Utilisez les titres H2, H3 pour créer une structure
+- Les tags permettent de catégoriser vos notes
+- La recherche trouve le contenu même dans le texte formaté
+
+## 🔒 Confidentialité
+
+- Toutes vos données restent locales sur votre appareil
+- Aucune information n'est envoyée sur internet
+- Vos données sont chiffrées par votre navigateur
+
+## 📝 Notes de développement
+
+L'éditeur de texte riche utilise les commandes natives du navigateur (`document.execCommand`) pour обеспеir :
+- Compatibilité maximale
+- Performance optimale
+- Fonctionnement hors ligne
+- Sauvegarde du HTML pour préserver la mise en forme
+
+---
+
+**Développé avec ❤️ pour vous aider à organiser votre vie et atteindre vos objectifs !**
+

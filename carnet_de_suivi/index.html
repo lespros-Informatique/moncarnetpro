@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Carnet de Suivi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- En-tête -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1><i class="fas fa-book"></i> Mon Carnet de Suivi</h1>
+                <div class="header-actions">
+                    <button id="theme-toggle" class="btn-icon" title="Changer le thème">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="settings-btn" class="btn-icon" title="Paramètres">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation principale -->
+        <nav class="main-nav">
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-view="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Tableau de bord
+                </button>
+                <button class="nav-tab" data-view="tasks">
+                    <i class="fas fa-tasks"></i> Tâches
+                </button>
+                <button class="nav-tab" data-view="projects">
+                    <i class="fas fa-project-diagram"></i> Projets
+                </button>
+                <button class="nav-tab" data-view="goals">
+                    <i class="fas fa-bullseye"></i> Objectifs
+                </button>
+                <button class="nav-tab" data-view="notes">
+                    <i class="fas fa-sticky-note"></i> Notes
+                </button>
+            </div>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Rechercher...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+        </nav>
+
+        <!-- Contenu principal -->
+        <main class="main-content">
+            <!-- Vue Tableau de bord -->
+            <div id="dashboard-view" class="view active">
+                <div class="dashboard-grid">
+                    <div class="stats-card">
+                        <h3><i class="fas fa-tasks"></i> Tâches</h3>
+                        <div class="stat-number" id="tasks-count">0</div>
+                        <div class="stat-details">
+                            <span id="tasks-completed">0 terminées</span>
+                            <span id="tasks-pending">0 en cours</span>
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <h3><i class="fas fa-project-diagram"></i> Projets</h3>
+                        <div class="stat-number" id="projects-count">0</div>
+                        <div class="stat-details">
+                            <span id="projects-active">0 actifs</span>
+                            <span id="projects-completed">0 terminés</span>
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <h3><i class="fas fa-bullseye"></i> Objectifs</h3>
+                        <div class="stat-number" id="goals-count">0</div>
+                        <div class="stat-details">
+                            <span id="goals-completed">0 atteints</span>
+                            <span id="goals-progress">0 en cours</span>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <h3><i class="fas fa-clock"></i> Activité récente</h3>
+                        <div id="recent-activity-list" class="activity-list">
+                            <!-- L'activité récente sera chargée ici -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vue Tâches -->
+            <div id="tasks-view" class="view">
+                <div class="view-header">
+                    <h2><i class="fas fa-tasks"></i> Mes Tâches</h2>
+                    <button id="add-task-btn" class="btn-primary">
+                        <i class="fas fa-plus"></i> Nouvelle tâche
+                    </button>
+                </div>
+                
+                <div class="filters-bar">
+                    <select id="task-filter-status">
+                        <option value="all">Toutes les tâches</option>
+                        <option value="pending">En cours</option>
+                        <option value="completed">Terminées</option>
+                    </select>
+                    <select id="task-filter-category">
+                        <option value="all">Toutes les catégories</option>
+                    </select>
+                </div>
+
+                <div id="tasks-list" class="items-grid">
+                    <!-- Les tâches seront chargées ici -->
+                </div>
+            </div>
+
+            <!-- Vue Projets -->
+            <div id="projects-view" class="view">
+                <div class="view-header">
+                    <h2><i class="fas fa-project-diagram"></i> Mes Projets</h2>
+                    <button id="add-project-btn" class="btn-primary">
+                        <i class="fas fa-plus"></i> Nouveau projet
+                    </button>
+                </div>
+
+                <div class="filters-bar">
+                    <select id="project-filter-status">
+                        <option value="all">Tous les projets</option>
+                        <option value="active">Actifs</option>
+                        <option value="completed">Terminés</option>
+                        <option value="paused">Suspendus</option>
+                    </select>
+                </div>
+
+                <div id="projects-list" class="items-grid">
+                    <!-- Les projets seront chargés ici -->
+                </div>
+            </div>
+
+            <!-- Vue Objectifs -->
+            <div id="goals-view" class="view">
+                <div class="view-header">
+                    <h2><i class="fas fa-bullseye"></i> Mes Objectifs</h2>
+                    <button id="add-goal-btn" class="btn-primary">
+                        <i class="fas fa-plus"></i> Nouvel objectif
+                    </button>
+                </div>
+
+                <div class="filters-bar">
+                    <select id="goal-filter-status">
+                        <option value="all">Tous les objectifs</option>
+                        <option value="in-progress">En cours</option>
+                        <option value="completed">Atteints</option>
+                        <option value="paused">Suspendus</option>
+                    </select>
+                </div>
+
+                <div id="goals-list" class="items-grid">
+                    <!-- Les objectifs seront chargés ici -->
+                </div>
+            </div>
+
+            <!-- Vue Notes -->
+            <div id="notes-view" class="view">
+                <div class="view-header">
+                    <h2><i class="fas fa-sticky-note"></i> Mes Notes</h2>
+                    <button id="add-note-btn" class="btn-primary">
+                        <i class="fas fa-plus"></i> Nouvelle note
+                    </button>
+                </div>
+
+                <div id="notes-list" class="notes-grid">
+                    <!-- Les notes seront chargées ici -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modales -->
+    <!-- Modal Nouvelle Tâche -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="task-modal-title">Nouvelle Tâche</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="task-form" class="modal-body">
+                <div class="form-group">
+                    <label for="task-title">Titre *</label>
+                    <input type="text" id="task-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-description">Description</label>
+                    <textarea id="task-description" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-priority">Priorité</label>
+                        <select id="task-priority">
+                            <option value="low">Faible</option>
+                            <option value="medium" selected>Moyenne</option>
+                            <option value="high">Haute</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-status">Statut</label>
+                        <select id="task-status">
+                            <option value="pending" selected>En cours</option>
+                            <option value="completed">Terminée</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="task-category">Catégorie</label>
+                    <input type="text" id="task-category" placeholder="Ex: Travail, Personnel, Urgent">
+                </div>
+                <div class="form-group">
+                    <label for="task-due-date">Date d'échéance</label>
+                    <input type="date" id="task-due-date">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary modal-cancel">Annuler</button>
+                    <button type="submit" class="btn-primary">Sauvegarder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nouveau Projet -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="project-modal-title">Nouveau Projet</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="project-form" class="modal-body">
+                <div class="form-group">
+                    <label for="project-title">Nom du projet *</label>
+                    <input type="text" id="project-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="project-description">Description</label>
+                    <textarea id="project-description" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-status">Statut</label>
+                        <select id="project-status">
+                            <option value="active" selected>Actif</option>
+                            <option value="completed">Terminé</option>
+                            <option value="paused">Suspendu</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-progress">Progression (%)</label>
+                        <input type="number" id="project-progress" min="0" max="100" value="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="project-category">Catégorie</label>
+                    <input type="text" id="project-category" placeholder="Ex: Développement, Marketing, Personnel">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary modal-cancel">Annuler</button>
+                    <button type="submit" class="btn-primary">Sauvegarder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nouvel Objectif -->
+    <div id="goal-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="goal-modal-title">Nouvel Objectif</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="goal-form" class="modal-body">
+                <div class="form-group">
+                    <label for="goal-title">Objectif *</label>
+                    <input type="text" id="goal-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="goal-description">Description</label>
+                    <textarea id="goal-description" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="goal-status">Statut</label>
+                        <select id="goal-status">
+                            <option value="in-progress" selected>En cours</option>
+                            <option value="completed">Atteint</option>
+                            <option value="paused">Suspendu</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="goal-progress">Progression (%)</label>
+                        <input type="number" id="goal-progress" min="0" max="100" value="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="goal-category">Catégorie</label>
+                    <input type="text" id="goal-category" placeholder="Ex: Personnel, Professionnel, Sport">
+                </div>
+                <div class="form-group">
+                    <label for="goal-target-date">Date cible</label>
+                    <input type="date" id="goal-target-date">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary modal-cancel">Annuler</button>
+                    <button type="submit" class="btn-primary">Sauvegarder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nouvelle Note -->
+    <div id="note-modal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 id="note-modal-title">Nouvelle Note</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="note-form" class="modal-body">
+                <div class="form-group">
+                    <label for="note-title">Titre</label>
+                    <input type="text" id="note-title">
+                </div>
+                <div class="form-group">
+                    <label for="note-content">Contenu</label>
+                    <textarea id="note-content" rows="10" placeholder="Tapez votre note ici..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="note-tags">Tags (séparés par des virgules)</label>
+                    <input type="text" id="note-tags" placeholder="Ex: important, idée, travail">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary modal-cancel">Annuler</button>
+                    <button type="submit" class="btn-primary">Sauvegarder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="storage.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
